@@ -5,10 +5,31 @@
 	"compatibility_date": "2025-10-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": {
-		"enabled": true
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
 	},
 	"upload_source_maps": true,
+	"routes": [
+		{
+			"pattern": "tinytrails.win",
+			"custom_domain": true
+		},
+		{
+			"pattern": "www.tinytrails.win",
+			"custom_domain": true
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tinytrails-db",
+			"migrations_dir": "migrations"
+		}
+	],
 	"vars": {
-		"VALUE_FROM_CLOUDFLARE": "Hello from Cloudflare"
+		"APP_NAME": "Tiny Trails",
+		"SITE_URL": "https://tinytrails.win"
 	}
 }
