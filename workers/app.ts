@@ -15,9 +15,21 @@ const requestHandler = createRequestHandler(
 );
 
 export default {
-	fetch(request, env, ctx) {
-		return requestHandler(request, {
+	async fetch(request, env, ctx) {
+		const start = Date.now();
+		const response = await requestHandler(request, {
 			cloudflare: { env, ctx },
 		});
+		const url = new URL(request.url);
+		console.log(
+			JSON.stringify({
+				event: "http_request",
+				method: request.method,
+				path: url.pathname + url.search,
+				status: response.status,
+				durationMs: Date.now() - start,
+			}),
+		);
+		return response;
 	},
 } satisfies ExportedHandler<Env>;
